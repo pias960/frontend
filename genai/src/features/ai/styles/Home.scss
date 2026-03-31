@@ -1,0 +1,1197 @@
+// ============================================
+// VARIABLES & MIXINS
+// ============================================
+
+$primary: #6c63ff;
+$primary-light: #8b83ff;
+$primary-dark: #4f46e5;
+$secondary: #06b6d4;
+$accent: #f472b6;
+$success: #10b981;
+
+$bg-dark: #0b0f1a;
+$bg-card: rgba(17, 24, 45, 0.7);
+$bg-card-hover: rgba(24, 33, 58, 0.8);
+
+$text-primary: #f1f5f9;
+$text-secondary: #94a3b8;
+$text-muted: #64748b;
+
+$border-color: rgba(99, 102, 241, 0.15);
+$border-hover: rgba(99, 102, 241, 0.35);
+
+$radius-sm: 8px;
+$radius-md: 14px;
+$radius-lg: 20px;
+
+$shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3);
+$shadow-glow: 0 0 40px rgba(108, 99, 255, 0.15);
+
+$fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+$base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+$smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+$spring: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+@mixin glass {
+  background: $bg-card;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+}
+
+@mixin glowBorder {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, $primary, $secondary, $accent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity $base;
+  }
+  &:hover::before,
+  &.focused::before {
+    opacity: 1;
+  }
+}
+
+// ============================================
+// KEYFRAMES
+// ============================================
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.3;
+  }
+  25% {
+    transform: translateY(-30px) translateX(10px);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-15px) translateX(-10px);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translateY(-40px) translateX(15px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes orbFloat1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(80px, -60px) scale(1.1);
+  }
+  66% {
+    transform: translate(-40px, 40px) scale(0.9);
+  }
+}
+@keyframes orbFloat2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-70px, 50px) scale(0.9);
+  }
+  66% {
+    transform: translate(60px, -30px) scale(1.1);
+  }
+}
+@keyframes orbFloat3 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(50px, 70px) scale(1.05);
+  }
+  66% {
+    transform: translate(-80px, -40px) scale(0.95);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes slideInScale {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+@keyframes orbitSpin1 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes orbitSpin2 {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes orbitSpin3 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes loadingProgress {
+  0% {
+    width: 0%;
+  }
+  20% {
+    width: 25%;
+  }
+  50% {
+    width: 55%;
+  }
+  80% {
+    width: 80%;
+  }
+  100% {
+    width: 95%;
+  }
+}
+@keyframes textGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 40px rgba(108, 99, 255, 0.6),
+      0 0 80px rgba(108, 99, 255, 0.2);
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10%,
+  50%,
+  90% {
+    transform: translateX(-4px);
+  }
+  30%,
+  70% {
+    transform: translateX(4px);
+  }
+}
+@keyframes bounceIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes uploadPulse {
+  0%,
+  100% {
+    border-color: rgba(108, 99, 255, 0.3);
+  }
+  50% {
+    border-color: rgba(108, 99, 255, 0.6);
+  }
+}
+
+// ============================================
+// LOADING SCREEN
+// ============================================
+
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-dark;
+  background-image: radial-gradient(
+      ellipse at 20% 50%,
+      rgba(108, 99, 255, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(6, 182, 212, 0.06) 0%,
+      transparent 50%
+    );
+
+  .loading-content {
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out;
+  }
+
+  .orbital-loader {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    margin: 0 auto 40px;
+
+    .nucleus {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      background: $primary;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 20px rgba(108, 99, 255, 0.6);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(108, 99, 255, 0.15);
+      border-radius: 50%;
+
+      .electron {
+        position: absolute;
+        top: -4px;
+        left: 50%;
+        width: 8px;
+        height: 8px;
+        margin-left: -4px;
+        border-radius: 50%;
+        background: $primary;
+        box-shadow: 0 0 12px rgba(108, 99, 255, 0.8);
+      }
+
+      &.orbit-1 {
+        inset: 15px;
+        animation: orbitSpin1 3s linear infinite;
+      }
+      &.orbit-2 {
+        inset: 5px;
+        animation: orbitSpin2 4s linear infinite;
+        .electron {
+          background: $secondary;
+          box-shadow: 0 0 12px rgba(6, 182, 212, 0.8);
+        }
+      }
+      &.orbit-3 {
+        inset: -5px;
+        animation: orbitSpin3 5s linear infinite;
+        .electron {
+          background: $accent;
+          box-shadow: 0 0 12px rgba(244, 114, 182, 0.8);
+        }
+      }
+    }
+  }
+
+  .loading-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $text-primary;
+    margin-bottom: 8px;
+    animation: textGlow 3s ease-in-out infinite;
+  }
+
+  .loading-subtitle {
+    font-size: 1rem;
+    color: $text-secondary;
+    margin-bottom: 32px;
+  }
+
+  .loading-bar {
+    width: 280px;
+    height: 4px;
+    background: rgba(108, 99, 255, 0.1);
+    border-radius: 4px;
+    margin: 0 auto 24px;
+    overflow: hidden;
+
+    .loading-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, $primary, $secondary);
+      animation: loadingProgress 8s ease-in-out infinite;
+    }
+  }
+
+  .loading-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    .step {
+      color: $text-muted;
+      &.active {
+        color: $primary-light;
+        font-weight: 600;
+      }
+    }
+    .step-dot {
+      color: $text-muted;
+      font-size: 0.7rem;
+    }
+  }
+}
+
+// ============================================
+// HOME – FULL-WIDTH LAYOUT
+// ============================================
+
+.home {
+  min-height: 100vh;
+  background: $bg-dark;
+  position: relative;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 32px 50px;
+
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(
+        rgba(108, 99, 255, 0.03) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(108, 99, 255, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+// ── particles / orbs ──
+
+.particles-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  .particle {
+    position: absolute;
+    background: $primary;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float linear infinite;
+    will-change: transform;
+  }
+}
+
+.gradient-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+  &.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(
+      circle,
+      rgba(108, 99, 255, 0.12),
+      transparent 70%
+    );
+    top: -10%;
+    left: -10%;
+    animation: orbFloat1 25s ease-in-out infinite;
+  }
+  &.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(
+      circle,
+      rgba(6, 182, 212, 0.1),
+      transparent 70%
+    );
+    bottom: -5%;
+    right: -5%;
+    animation: orbFloat2 30s ease-in-out infinite;
+  }
+  &.orb-3 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(
+      circle,
+      rgba(244, 114, 182, 0.08),
+      transparent 70%
+    );
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: orbFloat3 20s ease-in-out infinite;
+  }
+}
+
+// ============================================
+// MAIN WRAPPER – stretches full width
+// ============================================
+
+.main-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1440px;
+  animation: fadeInUp 0.8s ease-out;
+
+  &.shake {
+    animation: shake 0.5s ease-in-out;
+  }
+}
+
+.result-wrapper.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+// ============================================
+// HEADER – horizontal
+// ============================================
+
+.hero-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+  animation: slideInScale 0.8s ease-out;
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: $radius-md;
+      background: linear-gradient(135deg, $primary, $secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 32px rgba(108, 99, 255, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+      animation: bounceIn 1s ease-out;
+      svg {
+        width: 26px;
+        height: 26px;
+        color: #fff;
+      }
+    }
+
+    .hero-title {
+      margin: 0;
+      .title-gradient {
+        font-size: clamp(1.6rem, 3vw, 2.4rem);
+        font-weight: 800;
+        background: linear-gradient(
+          135deg,
+          $text-primary 0%,
+          $primary-light 50%,
+          $secondary 100%
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: -0.03em;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 0.88rem;
+      color: $text-muted;
+      margin: 0;
+    }
+  }
+
+  .header-right .hero-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: $text-secondary;
+      background: rgba(108, 99, 255, 0.08);
+      border: 1px solid rgba(108, 99, 255, 0.12);
+      transition: all $base;
+      svg {
+        opacity: 0.7;
+      }
+      &:hover {
+        background: rgba(108, 99, 255, 0.15);
+        border-color: rgba(108, 99, 255, 0.3);
+        color: $text-primary;
+        transform: translateY(-1px);
+      }
+    }
+  }
+}
+
+// ============================================
+// PROGRESS – compact
+// ============================================
+
+.progress-section {
+  margin-bottom: 28px;
+  animation: slideInScale 0.8s ease-out 0.1s both;
+
+  .progress-track {
+    height: 3px;
+    background: rgba(108, 99, 255, 0.08);
+    border-radius: 3px;
+    margin-bottom: 14px;
+    overflow: hidden;
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, $primary, $secondary);
+      border-radius: 3px;
+      transition: width $smooth;
+      box-shadow: 0 0 12px rgba(108, 99, 255, 0.4);
+    }
+  }
+
+  .progress-steps {
+    display: flex;
+    justify-content: space-between;
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      .step-circle {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: $text-muted;
+        background: rgba(108, 99, 255, 0.06);
+        border: 1.5px solid rgba(108, 99, 255, 0.15);
+        transition: all $spring;
+        svg {
+          color: #fff;
+        }
+      }
+
+      .step-label {
+        font-size: 0.8rem;
+        color: $text-muted;
+        font-weight: 500;
+        transition: color $base;
+      }
+
+      &.completed {
+        .step-circle {
+          background: linear-gradient(135deg, $primary, $secondary);
+          border-color: transparent;
+          color: #fff;
+          transform: scale(1.1);
+          box-shadow: 0 4px 16px rgba(108, 99, 255, 0.3);
+        }
+        .step-label {
+          color: $text-primary;
+        }
+      }
+    }
+  }
+}
+
+// ============================================
+// FORM – ROW LAYOUT  ★★★
+// ============================================
+
+.craft-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* three columns side-by-side */
+.fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+// ── each card ──
+
+.form-group {
+  @include glass;
+  border-radius: $radius-lg;
+  padding: 22px;
+  transition: all $base;
+  display: flex;
+  flex-direction: column;
+  animation: slideInScale 0.6s ease-out both;
+  @include glowBorder;
+
+  &:nth-child(1) {
+    animation-delay: 0.1s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  &:hover {
+    background: $bg-card-hover;
+    border-color: $border-hover;
+    transform: translateY(-3px);
+    box-shadow: $shadow-md;
+  }
+
+  &.focused {
+    background: $bg-card-hover;
+    border-color: rgba(108, 99, 255, 0.4);
+    box-shadow: $shadow-glow, $shadow-md;
+    transform: translateY(-3px);
+  }
+
+  &.filled {
+    border-color: rgba(16, 185, 129, 0.2);
+  }
+
+  &.drag-active {
+    border-color: rgba(108, 99, 255, 0.5);
+    background: rgba(108, 99, 255, 0.05);
+    animation: uploadPulse 1.5s ease-in-out infinite;
+  }
+
+  // ── header inside card ──
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+
+    .group-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: $radius-sm;
+      background: linear-gradient(
+        135deg,
+        rgba(108, 99, 255, 0.12),
+        rgba(6, 182, 212, 0.08)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all $base;
+      svg {
+        width: 18px;
+        height: 18px;
+        color: $primary-light;
+      }
+    }
+
+    .group-info {
+      flex: 1;
+      min-width: 0;
+      label {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 2px;
+      }
+      .group-hint {
+        font-size: 0.78rem;
+        color: $text-muted;
+      }
+    }
+
+    .char-count {
+      font-size: 0.72rem;
+      color: $text-muted;
+      background: rgba(108, 99, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-weight: 500;
+      white-space: nowrap;
+      animation: bounceIn 0.4s ease-out;
+    }
+  }
+
+  &.focused .group-header .group-icon {
+    background: linear-gradient(
+      135deg,
+      rgba(108, 99, 255, 0.2),
+      rgba(6, 182, 212, 0.15)
+    );
+    transform: scale(1.05);
+    svg {
+      color: $primary;
+    }
+  }
+}
+
+// ============================================
+// TEXTAREA – fills remaining card height
+// ============================================
+
+.textarea-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+
+  textarea {
+    flex: 1;
+    width: 100%;
+    min-height: 180px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(108, 99, 255, 0.1);
+    border-radius: $radius-md;
+    padding: 14px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: $text-primary;
+    resize: vertical;
+    font-family: inherit;
+    transition: all $base;
+    outline: none;
+
+    &::placeholder {
+      color: $text-muted;
+      font-style: italic;
+    }
+
+    &:focus {
+      border-color: rgba(108, 99, 255, 0.35);
+      background: rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: rgba(108, 99, 255, 0.2);
+      border-radius: 3px;
+      &:hover {
+        background: rgba(108, 99, 255, 0.4);
+      }
+    }
+  }
+
+  .textarea-glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      $primary,
+      $secondary,
+      transparent
+    );
+    border-radius: 2px;
+    transition: width $smooth;
+    pointer-events: none;
+  }
+
+  textarea:focus ~ .textarea-glow {
+    width: 80%;
+  }
+}
+
+// ============================================
+// UPLOAD ZONE – stretches inside card
+// ============================================
+
+.upload-zone {
+  flex: 1;
+  border: 2px dashed rgba(108, 99, 255, 0.2);
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all $base;
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at center,
+      rgba(108, 99, 255, 0.03),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity $base;
+  }
+
+  &:hover {
+    border-color: rgba(108, 99, 255, 0.35);
+    background: rgba(108, 99, 255, 0.03);
+    &::before {
+      opacity: 1;
+    }
+  }
+  &.active {
+    border-color: $primary;
+    background: rgba(108, 99, 255, 0.06);
+    transform: scale(1.01);
+  }
+  &.has-file {
+    border-style: solid;
+    border-color: rgba(16, 185, 129, 0.25);
+    cursor: default;
+  }
+}
+
+.upload-content {
+  position: relative;
+  z-index: 1;
+
+  .upload-icon-wrapper {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: rgba(108, 99, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all $base;
+    svg {
+      width: 22px;
+      height: 22px;
+      color: $primary-light;
+      transition: transform $base;
+    }
+  }
+
+  .upload-zone:hover & .upload-icon-wrapper {
+    background: rgba(108, 99, 255, 0.15);
+    transform: translateY(-2px);
+    svg {
+      transform: translateY(-2px);
+    }
+  }
+
+  .upload-text {
+    font-size: 0.9rem;
+    color: $text-secondary;
+    margin-bottom: 4px;
+    strong {
+      color: $primary-light;
+    }
+  }
+  .upload-hint {
+    font-size: 0.78rem;
+    color: $text-muted;
+  }
+}
+
+.file-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  animation: fadeInUp 0.4s ease-out;
+  width: 100%;
+
+  .file-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: $radius-sm;
+    background: linear-gradient(
+      135deg,
+      rgba(239, 68, 68, 0.1),
+      rgba(239, 68, 68, 0.05)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+    svg {
+      width: 24px;
+      height: 24px;
+      color: #ef4444;
+    }
+    .file-badge {
+      position: absolute;
+      bottom: -4px;
+      right: -4px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      background: #ef4444;
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  }
+
+  .file-details {
+    text-align: center;
+    min-width: 0;
+    .file-name {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+    .file-size {
+      font-size: 0.76rem;
+      color: $text-muted;
+    }
+  }
+
+  .remove-file {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(239, 68, 68, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all $base;
+    svg {
+      width: 14px;
+      height: 14px;
+      color: #ef4444;
+    }
+    &:hover {
+      background: rgba(239, 68, 68, 0.15);
+      transform: rotate(90deg);
+    }
+  }
+}
+
+// ============================================
+// SUBMIT BUTTON
+// ============================================
+
+.submit-btn {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 4px auto 0;
+  padding: 16px 32px;
+  border: none;
+  border-radius: $radius-md;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all $base;
+  animation: slideInScale 0.6s ease-out 0.4s both;
+
+  .btn-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, $primary-dark, $primary, $primary-light);
+    transition: opacity $base;
+  }
+
+  .btn-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+    svg {
+      width: 20px;
+      height: 20px;
+      transition: transform $base;
+    }
+  }
+
+  .btn-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
+    transform: translateX(-100%);
+    z-index: 1;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(108, 99, 255, 0.35),
+      0 0 0 1px rgba(108, 99, 255, 0.3);
+    .btn-content svg {
+      transform: translateX(2px) rotate(-12deg);
+    }
+    .btn-shine {
+      animation: shimmer 1.5s ease-in-out;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.99);
+  }
+
+  &.ready {
+    .btn-bg {
+      background: linear-gradient(135deg, $primary, $secondary);
+    }
+    box-shadow: 0 4px 24px rgba(108, 99, 255, 0.25);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// ============================================
+// FOOTER
+// ============================================
+
+.home-footer {
+  text-align: center;
+  margin-top: 36px;
+  animation: fadeInUp 0.6s ease-out 0.5s both;
+  p {
+    font-size: 0.8rem;
+    color: $text-muted;
+  }
+}
+
+// ============================================
+// RESPONSIVE  ★★★
+// ============================================
+
+/* tablet – 2 + 1 */
+@media (max-width: 1024px) {
+  .fields-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* upload spans full row */
+  .fields-row .form-group:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* mobile – stacked */
+@media (max-width: 640px) {
+  .home {
+    padding: 20px 14px 36px;
+  }
+
+  .hero-header {
+    flex-direction: column;
+    text-align: center;
+
+    .header-left {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-right .hero-badges {
+      justify-content: center;
+    }
+  }
+
+  .fields-row {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-section .progress-steps .progress-step .step-label {
+    display: none;
+  }
+
+  .form-group {
+    padding: 16px;
+  }
+
+  .textarea-wrapper textarea {
+    min-height: 130px;
+  }
+
+  .submit-btn {
+    max-width: 100%;
+  }
+}

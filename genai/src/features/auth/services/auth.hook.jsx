@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { AuthContext } from "./auth.state";
+import AuthContext  from "./auth.context";
 import { login, register, logout, currentUser } from "../api/auth.api";
 
 const useAuth = () => {
@@ -9,9 +9,11 @@ const useAuth = () => {
         setLoading(true);
         try {
             const data = await login({ email, password });
+            console.log(data);
             setUser(data.user);
             return data.user;
         } catch (err) {
+            console.error("handleLogin error", err?.response?.data || err);
             throw err;
         } finally {
             setLoading(false);
@@ -23,8 +25,6 @@ const useAuth = () => {
         try {
             const data = await register({ username, email, password });
             return data;
-        } catch (err) {
-            throw err;
         } finally {
             setLoading(false);
         }
@@ -35,8 +35,6 @@ const useAuth = () => {
         try {
             await logout();
             setUser(null);
-        } catch (err) {
-            throw err;
         } finally {
             setLoading(false);
         }
@@ -48,8 +46,6 @@ const useAuth = () => {
             const data = await currentUser();
             setUser(data.user);
             return data.user;
-        } catch (err) {
-            throw err;
         } finally {
             setLoading(false);
         }

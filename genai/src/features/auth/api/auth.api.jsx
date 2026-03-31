@@ -12,7 +12,11 @@ export async function login({ email, password }) {
         const res = await api.post("/login", { email, password });
         return res.data;
     } catch (err) {
-        console.log(err);
+        console.error("login failed", {
+            payload: { email, password },
+            response: err?.response?.data,
+            message: err?.message,
+        });
         throw err;
     }
 }
